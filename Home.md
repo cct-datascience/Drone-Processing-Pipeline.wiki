@@ -6,3 +6,5 @@ If you are looking for the community wiki, it's hosted at [OSF](https://osf.io/x
 
 This wiki is for technical pages regarding the Drone Processing Pipeline on GitHub.
 There are additional [technical documents](https://osf.io/xdkcy/), with a focus on users, which are available on OSF and Google Drive.
+
+Please take a look at our [GitHub project](https://github.com/az-digitalag/Drone-Processing-Pipeline) if the above links aren't what you're looking for.
