@@ -1,6 +1,13 @@
-@[toc](Contents)
+# Contents
+- [Extractor JSON](#extractors)
+  - [Sample JSON](#ex_sample)
+  - [Major Keys](#ex_major_keys)
+  - [Trigger Condition Keys](#ex_trigger_keys)
+- [User JSON](#users)
+  - [Major Keys](#us_major_keys)
+  - [Extractor Keys](#us_extractor_keys)
 
-# Workflow - Extractor JSON
+# Workflow - Extractor JSON ** DRAFT ** <a name="extractors"/>
 ---------------------------
 Each of the extractors needs configuration information that lets the workflow manager know when conditions are right for triggering that extractor.
 
@@ -8,7 +15,7 @@ This is necessary to provide the most flexibility in the workflows as possible. 
 
 It is not intended to be used to cut through the mess that can be caused by dumping a bunch of un-managed data onto a system (for example, placing unrelated spreadsheets along with image data in the same folder).
 
-## Extractor JSON Sample ##
+## Extractor JSON Sample <a name="ex_sample"/>
     
     {
         "workflow": {
@@ -85,7 +92,7 @@ The extractor JSON starts with the top level key of "extractors" which allows ot
 
 Each extractor name, as identified in their *extractor_info.json* file, serves as the key for the extractor logic. If there are multiple entries under a single extractor, the first match made will trigger the extraction.
 
-## Major Keys ##
+## Major Keys <a name="ex_major_keys"/>
 ### workflow ###
 Indicates the start of the workflow JSON. Contains the sub-key 'extractors'.
 
@@ -127,7 +134,7 @@ Specifies the start of environmental configuration which is used to determine if
 **Values:**
 An array of conditions that need to be met before the extractor can be run. An empty or missing array of conditions will be considered a false condition, preventing the extractor from ever running.
 
-## Trigger Condition Keys ##
+## Trigger Condition Keys <a name="ex_trigger_keys"/>
 These keys are used to determine if the environment for an extractor indicates that it is ready to be run.
 
 In addition to the values defined for Trigger Condition Keys, it's possible to reference the values of Major JSON keys by using the "@extractor.<key>" notation, where *<key>* is replaced with appropriate key name. For example, a value of "@extractor.version" will be replaced with value associated with the "version" entry of that extractor. The special *<key>* of "name" will be replaced with the name of the extractor.
@@ -214,7 +221,7 @@ A check for a specific extractor version. Can be used to customize the Extractor
 
 **Values:** The version to check the extractor against. 
 
-## Workflow User JSON - **DRAFT** ##
+## Workflow User JSON - **DRAFT** <a name="users">
 -------------------
 The definition for a single workflow is a JSON element containing an array of independent steps. This section defines the JSON that can be used for each step of a workflow.
 
@@ -242,7 +249,7 @@ The following code represents different key/value pairs for the workflow JSON. S
 
 The entry into a workflow can occur along any point of the workflow. If the conditions for that point are met, the workflow starts from that point. If a workflow is not entered at the beginning, it's not required that the steps previous to the entry point were run.
 
-### Major Keys ###
+### Major Keys <a name="us_major_keys"/>
 The keys that define the top level of a workflow are Major Keys.
 
 #### name ####
@@ -255,7 +262,7 @@ Keyword indicating the start of the extractor array that makes up the workflow.
 
 **Values:** An array of objects defining the workflow.
 
-### Extractor Keys ###
+### Extractor Keys <a name="us_extractor_keys"/>
 Each extractor in the workflow will have a set of keys identifying the extractor and some conditional configurations.
 
 #### extractor ####
