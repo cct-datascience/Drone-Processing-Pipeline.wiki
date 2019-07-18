@@ -213,3 +213,71 @@ Specifies a sensor-based file check.
 A check for a specific extractor version. Can be used to customize the Extractor JSON to specific versions of extractors
 
 **Values:** The version to check the extractor against. 
+
+## Workflow User JSON - **DRAFT** ##
+-------------------
+The definition for a single workflow is a JSON element containing an array of independent steps. This section defines the JSON that can be used for each step of a workflow.
+
+The following code represents different key/value pairs for the workflow JSON. See below for definitions of keys and possible values. 
+
+    {
+        "name" : "My Workflow",
+        "extractors" : [
+            {
+                "extractor" : "terra.stereo-rgb.bin2tif",
+                "target_version": "2.1",
+                "canSkip" : "False"
+            }, {
+                "extractor" : "terra.plotclipper",
+                "canSkip" : "False",
+                "follows": "terra.stereo-rgb.bin2tif"
+            }, {
+                "extractor" : "terra.geotiff.fieldmosaic",
+                "canSkip" : "False",
+                "follows": "terra.stereo-rgb.bin2tif"
+                "version": "1.4"
+            }
+        ]
+    }
+
+The entry into a workflow can occur along any point of the workflow. If the conditions for that point are met, the workflow starts from that point. If a workflow is not entered at the beginning, it's not required that the steps previous to the entry point were run.
+
+### Major Keys ###
+The keys that define the top level of a workflow are Major Keys.
+
+#### name ####
+A unique name for the workflow for that user.
+
+**Values:** A string that represents the workflow
+
+#### extractors ####
+Keyword indicating the start of the extractor array that makes up the workflow.
+
+**Values:** An array of objects defining the workflow.
+
+### Extractor Keys ###
+Each extractor in the workflow will have a set of keys identifying the extractor and some conditional configurations.
+
+#### extractor ####
+The name of the extractor to run
+
+**Values:** The name of a valid extractor
+
+#### canSkip ####
+Indicates if it's OK to skip this extractor if conditions prevent the extractor from running.
+
+If set to *true* and the extractor is part of a group of downstream extractors, more than one attempt may be made to run the extractor while other extractors are running.
+
+**Values:**
+
+ - *true*: The extractor can be skipped if it can't execute when it's time for it to run
+ - *false*: The extractor must be run for the workflow to continue
+
+#### follows ####
+The name of an extractor that's the parent in the workflow.
+
+Speciyfing this key will "break" the default workflow path by inserting these entries directly after their parents. Un-follow-ing extractors, representing the default workflow, will then resume after the follow-ed extractors have completed running.
+
+Any extractor can only follow one parent extractor. There isn't a limit on how many extractors can chain off a parent extractor. For example, `terra.stereo-rgb.bin2tif <- terra.plotclipper <- terra.geotiff.fieldmosaic <- etc`.
+
+It's possible to specify multiple downstream extractors to follow the same parent. All downstream extractors that cannot be skipped must successfully complete before the workflow can advance. Refer to *canSkip* above for additional information.
