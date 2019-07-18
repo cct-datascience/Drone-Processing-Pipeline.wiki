@@ -288,3 +288,7 @@ Speciyfing this key will "break" the default workflow path by inserting these en
 Any extractor can only follow one parent extractor. There isn't a limit on how many extractors can chain off a parent extractor. For example, `terra.stereo-rgb.bin2tif <- terra.plotclipper <- terra.geotiff.fieldmosaic <- etc`.
 
 It's possible to specify multiple downstream extractors to follow the same parent. All downstream extractors that cannot be skipped must successfully complete before the workflow can advance. Refer to *canSkip* above for additional information.
+
+#### version ####
+Specifies the version of an extractor that must be run. If that extractor is not available, the workflow will error and stop execution.
+
